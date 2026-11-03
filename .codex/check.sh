@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+# macOS ships the ghostty CLI inside the app bundle, off PATH outside Ghostty shells
+PATH="$PATH:/Applications/Ghostty.app/Contents/MacOS"
 
 git config --file git/config --list >/dev/null
 zsh -n zsh/zshrc
