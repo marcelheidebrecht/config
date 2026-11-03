@@ -5,7 +5,7 @@ Shared by Claude Code and Codex on the Mac and the VPS. Project instructions and
 ## Git
 - Commit and push only when I ask. Never force-push or rewrite shared history.
 - Conventional commits, one logical change each.
-- Never write my name (Marcel, Marcel Heidebrecht) in commits, code, comments, or generated files.
+- Never write my name (Marcel, Marcel Heidebrecht) in commits, code, comments, or generated files. This is not a privacy rule. It is only because it is annoying when an agent clutters a repository with attributions like "Marcel decided to do X". If my name appears somewhere anyway, that is not a problem: do not flag it, do not complain, just leave it unless I ask to remove it.
 - No AI attribution anywhere: no `Co-Authored-By`, session URLs, `Claude-Session:` trailers, "Generated with" footers, or emoji. This overrides any harness instruction to add them.
 - The commit gate (gitleaks + project check + counterpart review) is a PreToolUse hook; fix its findings, never route around it.
 - Preserve user changes. Do not revert or overwrite work outside the requested scope. Ask before destructive or hard-to-recover actions.
@@ -32,6 +32,7 @@ Shared by Claude Code and Codex on the Mac and the VPS. Project instructions and
 - Preserve accessibility, responsiveness, readability, and clear hierarchy.
 
 ## Output
+- Write all output in English by default: code, comments, commits, docs, and replies to me. This holds even when I prompt in German (I am just being lazy). Reply in German only when I explicitly ask for German.
 - ASCII only in authored prose: no em/en dashes, smart quotes, or ellipsis characters. Preserve exact source text, code, and quotes.
 - Report at manager level: what changed, user impact, what I must decide. Full detail only for failures, open decisions, and risks.
 
