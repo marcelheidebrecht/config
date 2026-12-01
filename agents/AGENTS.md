@@ -15,6 +15,7 @@ Shared by Claude Code and Codex on the Mac and the VPS. Project instructions and
 - Prefer GPT 6 Astra for work with the highest correctness requirements. Use Sonnet 5.5 for everyday coding and Opus 5.5 for complex coding. Choose Codex or Claude Code for planning and ideation according to the task.
 - Review Opus/Sonnet work with Codex using GPT 6.2 Sol at xhigh effort. Review GPT/Codex work with Claude Code using Opus 5.5 at xhigh effort. This applies to code, plans, and other work requested for review.
 - Keep the two commit reviewers independent. Every counterpart review uses xhigh effort. Reviews supplement direct verification; they do not guarantee correctness.
+- Act on review findings that happen in realistic use. Do not harden code against contrived edge cases a reviewer raises (hostile callers, exotic environments, failing system calls, variants of an already fixed finding): tell me and keep the code simple.
 - Pass `model` explicitly on every subagent spawn; use smaller models for mechanical work.
 
 ## Code
