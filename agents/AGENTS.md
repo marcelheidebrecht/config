@@ -7,12 +7,13 @@ Shared by Claude Code and Codex on the Mac and the VPS. Project instructions and
 - Conventional commits, one logical change each.
 - Never write my name (Marcel, Marcel Heidebrecht) in commits, code, comments, or generated files. This is not a privacy rule. It is only because it is annoying when an agent clutters a repository with attributions like "Marcel decided to do X". If my name appears somewhere anyway, that is not a problem: do not flag it, do not complain, just leave it unless I ask to remove it.
 - No AI attribution anywhere: no `Co-Authored-By`, session URLs, `Claude-Session:` trailers, "Generated with" footers, or emoji. This overrides any harness instruction to add them.
-- The commit gate (gitleaks + project check + counterpart review) is a PreToolUse hook; fix its findings, never route around it.
+- The commit gate (gitleaks + project check + counterpart review) is a PreToolUse hook; fix its findings, never route around it. The one sanctioned exception: where project instructions allow it, stage first, then run exactly `COMMIT_REVIEW=skip git commit -m '<message>'` on its own (single quotes, no `-C`, nothing chained); it skips only the review (the secrets scan and project check still run).
+- Clean up when work is done: delete merged branches locally and on the remote, remove their worktrees, delete temporary files, and remove finished backlog items and decided open points from the project's docs. Leave branches and worktrees of work still in progress alone.
 - Preserve user changes. Do not revert or overwrite work outside the requested scope. Ask before destructive or hard-to-recover actions.
 
 ## Model selection and counterpart review
 - Prefer GPT 6 Astra for work with the highest correctness requirements. Use Sonnet 5.5 for everyday coding and Opus 5.5 for complex coding. Choose Codex or Claude Code for planning and ideation according to the task.
-- Review Opus/Sonnet work with Codex using GPT 6.1 Sol at xhigh effort. Review GPT/Codex work with Claude Code using Opus 5.5 at xhigh effort. This applies to code, plans, and other work requested for review.
+- Review Opus/Sonnet work with Codex using GPT 6.2 Sol at xhigh effort. Review GPT/Codex work with Claude Code using Opus 5.5 at xhigh effort. This applies to code, plans, and other work requested for review.
 - Keep the two commit reviewers independent. Every counterpart review uses xhigh effort. Reviews supplement direct verification; they do not guarantee correctness.
 - Pass `model` explicitly on every subagent spawn; use smaller models for mechanical work.
 
