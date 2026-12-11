@@ -1,7 +1,7 @@
 # AI agent setup
 
 Global instructions shared by Claude Code and Codex, plus the list of skills
-and tools in use. The skill files themselves are not tracked here.
+and tools in use. Only own skills are tracked here, in `skills/`.
 
 | Repo path | Live location | Read by |
 | --- | --- | --- |
@@ -38,6 +38,5 @@ come from `~/.agents/.skill-lock.json`.
 
 ## Custom
 
-- Adversarial review by the other provider (Claude Code reviews Codex work,
-  Codex reviews Claude Code work): plugin `counterpart-review@personal-plugins`,
-  source in the `claude-plugins` repo
+- debrief: end-of-work summary (problem, architecture, how to test, open
+  points), source in `skills/debrief/`, installed like the skills above

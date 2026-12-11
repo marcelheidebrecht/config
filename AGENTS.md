@@ -17,7 +17,8 @@ truth; `README.md` maps them to their macOS locations.
 - Keep configs generalized: use `~` or `$HOME`, never absolute home paths. Put
   hosts, accounts, private tools, and machine-specific paths in the untracked
   local override files listed in `README.md`, not in this repo.
-- Do not track SSH config or agent skill files.
+- Do not track SSH config or installed third-party agent skills. Own skills
+  live in `agents/skills/`.
 
 ## Verification
 

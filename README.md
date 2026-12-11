@@ -6,6 +6,7 @@ Neovim, tmux, Vim, and Zsh. This repo contains no software installer or package 
 | Config | Location on macOS |
 | --- | --- |
 | `agents/AGENTS.md` | `~/.agents/AGENTS.md` |
+| `agents/skills/<name>/` | `~/.agents/skills/<name>/`, symlinked from `~/.claude/skills/<name>` |
 | `claude/statusline.sh` | `~/.claude/statusline.sh` |
 | `git/config` | `~/.gitconfig` |
 | `ghostty/config` | `~/Library/Application Support/com.mitchellh.ghostty/config` |
