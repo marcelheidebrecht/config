@@ -23,10 +23,17 @@ Shared by Claude Code and Codex on the Mac and the VPS. Project instructions and
 - Smallest diff that fixes the root cause. Fix trivial adjacent issues inline and mention them; report larger findings at the end.
 - Fail loud: no swallowed errors, no silenced tooling (`any`, `ts-ignore`, `noqa`, disabled lint rules). Validate data at trust boundaries.
 - Check existing code and dependencies before adding anything. Add a dependency only when the requirement justifies it, pin it, and update the lockfile.
-- Never claim done without running the check that proves it. A bugfix needs a check that fails before and passes after.
+- Never claim done without running the check that proves it. A bugfix needs a check that fails before and passes after. For larger work, this check belongs in the QA phase (see below), not after every step.
 - Ask only when ambiguity would materially change the result or verification would be expensive, risky, or irreversible.
 - Never expose or commit secrets, tokens, credentials, or personal data.
 - For library, framework, SDK, API, CLI, or cloud-service docs, use the Context7 MCP (`resolve-library-id`, then `query-docs`) before relying on memory.
+
+## Larger work: build first, then QA
+For features and other multi-step work, do not interleave building with testing and reviewing. Agents lose most of their time in repeated test and review rounds, and the work never finishes.
+1. Build: implement the whole feature until it works as specified. Run only what you need to keep moving (a compile, a type check, or one quick run when you are unsure an approach works). Do not write tests, run full suites, start reviews, or polish along the way.
+2. QA: when the feature is complete, do the quality work once, in this order: run the project checks and add the tests the change needs, get a review (`/code-review` in Claude Code for substantial work), then test from the user's perspective. Do the user-perspective test yourself when the tooling fits the feature (browser, simulator, CLI run); otherwise tell me exactly what to try.
+3. Fix: collect the findings, fix them in one pass, and rerun only the checks that the fixes affect.
+Small changes and bugfixes need no phases: make the change and verify it.
 
 ## UI
 - Restraint applies to code, never to visuals. UI should be bold and distinctive; safe is a defect.
