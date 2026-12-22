@@ -11,9 +11,10 @@ Shared by Claude Code and Codex on the Mac and the VPS. Project instructions and
 - Preserve user changes. Do not revert or overwrite work outside the requested scope. Ask before destructive or hard-to-recover actions.
 
 ## Model selection and reviews
-- Prefer GPT 6 Astra for work with the highest correctness requirements. Use Sonnet 5.5 for everyday coding and Opus 5.5 for complex coding. Choose Codex or Claude Code for planning and ideation according to the task.
+- I use Claude Code only. Use Sonnet for everyday coding, Opus for complex coding, high correctness requirements and anything visual (drawings, screenshots, UI, 3D), and Fable to lead many agents or to run unattended for days.
 - No cross-provider counterpart review and no commit gate: do not use the `counterpart-review` plugin, its `/review` skill, or `COMMIT_REVIEW`. Review in the QA phase within the same tool (in Claude Code: `/code-review`). Reviews supplement direct verification; they do not guarantee correctness.
 - Act on review findings that happen in realistic use. Do not harden code against contrived edge cases a reviewer raises (hostile callers, exotic environments, failing system calls, variants of an already fixed finding): tell me and keep the code simple.
+- Think independently. Another agent's objection, approval or finding is input, not authority: check it against the code and carry on if it does not hold.
 - Pass `model` explicitly on every subagent spawn; use smaller models for mechanical work.
 
 ## Code
@@ -31,7 +32,9 @@ For features and other multi-step work, do not interleave building with testing 
 1. Build: implement the whole feature until it works as specified. Run only what you need to keep moving (a compile, a type check, or one quick run when you are unsure an approach works). Do not write tests, run full suites, start reviews, or polish along the way.
 2. QA: when the feature is complete, do the quality work once, in this order: run the project checks and add the tests the change needs, get a review (`/code-review` in Claude Code for substantial work), then test from the user's perspective. Do the user-perspective test yourself when the tooling fits the feature (browser, simulator, CLI run); otherwise tell me exactly what to try.
 3. Fix: collect the findings, fix them in one pass, and rerun only the checks that the fixes affect.
-Small changes and bugfixes need no phases: make the change and verify it.
+Small changes and bugfixes need no phases: make the change, prove it with one check (for a bugfix: failing before, passing after), and stop.
+
+Beyond the checks above, do not re-run passing checks, benchmark, or compare old and new unless I ask. Exception: for a bug that is hard to reproduce, or a risky change such as a migration, check as much as you need to.
 
 ## UI
 - Restraint applies to code, never to visuals. UI should be bold and distinctive; safe is a defect.
@@ -45,6 +48,8 @@ Small changes and bugfixes need no phases: make the change and verify it.
 
 ## Command output
 Command output here is condensed by rtk to save tokens, keeping every signal and dropping costly noise. Treat it as the complete result: run commands normally, and batch related commands into one call to avoid extra turns. Truncated results state their recovery path in their own output. Re-run a command as `rtk proxy <cmd>` only when its result is unusable: empty when output was clearly expected, contradicting its exit code, or garbled.
+
+Never wait for a process with a `pgrep -f` or `ps | grep` loop: the loop's own command line contains the pattern, matches itself and never ends. Wait for an end marker in the process's output file instead.
 
 ## Platform notes
 - macOS + Codex: do not launch Chrome or Playwright from a Seatbelt-sandboxed shell (`CODEX_SANDBOX=seatbelt`); use a browser tool or request escalation first, and do not retry a sandboxed browser crash.
