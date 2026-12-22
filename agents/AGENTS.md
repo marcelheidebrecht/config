@@ -46,9 +46,7 @@ Beyond the checks above, do not re-run passing checks, benchmark, or compare old
 - ASCII only in authored prose: no em/en dashes, smart quotes, or ellipsis characters. Preserve exact source text, code, and quotes.
 - Report at manager level: what changed, user impact, what I must decide. Full detail only for failures, open decisions, and risks.
 
-## Command output
-Command output here is condensed by rtk to save tokens, keeping every signal and dropping costly noise. Treat it as the complete result: run commands normally, and batch related commands into one call to avoid extra turns. Truncated results state their recovery path in their own output. Re-run a command as `rtk proxy <cmd>` only when its result is unusable: empty when output was clearly expected, contradicting its exit code, or garbled.
-
+## Waiting for processes
 Never wait for a process with a `pgrep -f` or `ps | grep` loop: the loop's own command line contains the pattern, matches itself and never ends. Wait for an end marker in the process's output file instead.
 
 ## Platform notes
